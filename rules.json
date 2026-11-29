@@ -56,6 +56,13 @@
     "init": "(() => { const n=location.href.replace(/_(?:[2-9]|[1-9]\\d+)\\.html(?:\\?.*)?$/, '.html'); if(n!==location.href)location.replace(n); })();"
   },
   {
+    "name": "日刊SPA! | Page 1",
+    "author": "takano",
+    "url": "^https?://(?:www\\.)?nikkan-spa\\.jp/\\d+/(?:[2-9]|[1-9]\\d+)/?(?:\\?.*)?$",
+    "example": "https://nikkan-spa.jp/2196453/2",
+    "init": "(() => { const n=location.href.replace(/(\\/\\d+)\\/(?:[2-9]|[1-9]\\d+)\\/?(?:\\?.*)?$/, '$1'); if(n!==location.href)location.replace(n); })();"
+  },
+  {
     "name": "スポニチ | Read more",
     "url": "^https?://www\\.sponichi\\.co\\.jp/entertainment/news/\\d+/\\d+/\\d+/kiji/",
     "example": "https://www.sponichi.co.jp/entertainment/news/2026/03/27/kiji/20260327s000413F2015000c.html",
@@ -421,5 +428,14 @@
     "url": "^https?://www\\.gizmodo\\.jp/.*mode=assets.*",
     "example": "https://www.gizmodo.jp/2025/09/us_keyboard.html?mode=assets&p=21",
     "autoClick": "//a[contains(text(),'続きを読む') or contains(text(),'MORE')]"
+  },
+  {
+    "name": "日刊SPA!",
+    "author": "takano",
+    "url": "^https?://(?:www\\.)?nikkan-spa\\.jp/\\d+",
+    "example": "https://nikkan-spa.jp/2196453",
+    "pageElement": "//div[contains(@class,'post-container')]/div[contains(concat(' ',normalize-space(@class),' '),' ws ')]",
+    "nextLink": "//div[contains(@class,'post-pager')]/a[.//div[contains(@class,'next-page') and contains(.,'次のページ')]]",
+    "pageInit": "doc.querySelectorAll('.post-pager, .recommend, .series_name, .writer-container, .writer-promo').forEach(function (e) { e.remove(); });"
   }
 ]
