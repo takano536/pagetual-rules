@@ -4,7 +4,7 @@
     "author": "takano",
     "url": "^https?://(?:[^/]+\\.)?(?:sponichi\\.co\\.jp|forbesjapan\\.com|xtech\\.nikkei\\.com|president\\.jp|trilltrill\\.jp|natgeo\\.nikkeibp\\.co\\.jp|diamond\\.jp|newsdig\\.tbs\\.co\\.jp|news\\.livedoor\\.com|nikkansports\\.com|news\\.nifty\\.com|daily\\.co\\.jp|itmedia\\.co\\.jp|asagei\\.biz|grapee\\.jp|gendai\\.media|getnews\\.jp|toyokeizai\\.net|fnn\\.jp|bunshun\\.jp|nikkan-gendai\\.com|article\\.auone\\.jp|ascii\\.jp|sbbit\\.jp|allabout\\.co\\.jp|gentosha-go\\.com|limo\\.media|moneypost\\.jp|tokyo-sports\\.co\\.jp|times\\.abema\\.tv|news\\.mynavi\\.jp|topics\\.smt\\.docomo\\.ne\\.jp|nazology\\.kusuguru\\.co\\.jp|news\\.tv-asahi\\.co\\.jp|media\\.finasee\\.jp|gizmodo\\.jp)/.*[?&]page=(?:[2-9]|[1-9]\\d+)(?:[&#]|$)",
     "example": "https://newsdig.tbs.co.jp/articles/-/3100830?page=2",
-    "init": "(() => { const u=new URL(location.href),h=u.hostname,b=u.href;u.search='';u.hash='';if(/newsdig\\.tbs\\.co\\.jp$/.test(h))u.search='?display=1';else if(/toyokeizai\\.net$/.test(h))u.search='?display=b';else if(/(?:limo\\.media|times\\.abema\\.tv)$/.test(h))u.search='?page=1';if(u.href!==b)location.replace(u.href); })();"
+    "init": "(() => { const u=new URL(location.href),h=u.hostname,b=u.href;try { const r=document.referrer; if(r){ const ru=new URL(r); if(ru.origin===u.origin&&ru.pathname===u.pathname) return; } const n=performance.getEntriesByType('navigation')[0]; if(n&&n.name&&n.name.split('#')[0]!==b.split('#')[0]) return; } catch(e) {} u.search='';u.hash='';if(/newsdig\\.tbs\\.co\\.jp$/.test(h))u.search='?display=1';else if(/toyokeizai\\.net$/.test(h))u.search='?display=b';else if(/(?:limo\\.media|times\\.abema\\.tv)$/.test(h))u.search='?page=1';if(u.href!==b)location.replace(u.href); })();"
   },
   {
     "name": "日経クロステック | Page 1",
@@ -258,7 +258,8 @@
     "author": "takano",
     "url": "^https?://toyokeizai\\.net/articles/-",
     "example": "https://toyokeizai.net/articles/-/834598",
-    "autoClick": "//a[text()='続きを読む']"
+    "autoClick": "//a[text()='続きを読む']",
+    "listenUrlChange": false
   },
   {
     "name": "FNNプライムオンライン",
